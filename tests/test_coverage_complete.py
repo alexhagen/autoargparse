@@ -2,7 +2,7 @@
 
 from typing import List
 import pytest
-from autoarg import autoarg
+from aap import autoarg
 
 
 def test_bool_without_default():

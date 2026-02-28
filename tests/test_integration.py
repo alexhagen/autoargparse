@@ -1,11 +1,11 @@
-"""Integration tests for the autoarg package."""
+"""Integration tests for the aap package."""
 
 import warnings
 from typing import List, Optional
 
 import pytest
 
-from autoarg import autoarg
+from aap import autoarg
 
 
 def test_complete_workflow_single_function():

@@ -2,7 +2,7 @@
 
 from typing import Union
 import pytest
-from autoarg.parser import get_argparse_type
+from aap.parser import get_argparse_type
 
 
 def test_get_argparse_type_union_multiple_non_none():

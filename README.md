@@ -1,10 +1,13 @@
-# autoarg
+# aap
+
+[![PyPI version](https://img.shields.io/pypi/v/aap2.svg)](https://pypi.org/project/aap2/)
+[![Coverage](https://img.shields.io/badge/coverage-96.64%25-brightgreen.svg)](https://github.com/alexhagen/aap)
 
 Automatic command-line interface generation for Python functions using type hints and docstrings.
 
 ## Overview
 
-`autoarg` is a Python package that automatically generates command-line interfaces from Python functions. It leverages type hints to determine argument types and parses docstrings to provide helpful descriptions, eliminating the need to manually write argparse boilerplate code.
+`aap` is a Python package that automatically generates command-line interfaces from Python functions. It leverages type hints to determine argument types and parses docstrings to provide helpful descriptions, eliminating the need to manually write argparse boilerplate code.
 
 ## Features
 
@@ -19,13 +22,13 @@ Automatic command-line interface generation for Python functions using type hint
 ## Installation
 
 ```bash
-pip install autoarg
+pip install aap2
 ```
 
 Or with uv:
 
 ```bash
-uv pip install autoarg
+uv pip install aap2
 ```
 
 ## Quick Start
@@ -33,7 +36,7 @@ uv pip install autoarg
 ### Single Function CLI
 
 ```python
-from autoarg import autoarg
+from aap import autoarg
 
 def greet(name: str, age: int, greeting: str = "Hello"):
     """Greet a person.
@@ -64,7 +67,7 @@ python script.py --name Bob --age 25 --greeting Hi
 ### Multi-Command CLI
 
 ```python
-from autoarg import autoarg
+from aap import autoarg
 
 def add(a: int, b: int):
     """Add two numbers.
@@ -182,7 +185,7 @@ def func(param1: str, param2: int):
 
 ```python
 from typing import List, Optional
-from autoarg import autoarg
+from aap import autoarg
 
 def backup_database(
     host: str,
@@ -255,3 +258,15 @@ MIT License
 ## Contributing
 
 Contributions are welcome. Please ensure all tests pass and maintain 100% code coverage for new features.
+
+## Generative Artificial Intelligence Disclosure
+
+This package was created using Cline and claude-sonnet-4-5 starting from the following prompt:
+
+> Create a python package in this directory called aap. Auto arg parse has one functionality. That functionality is to take a callable or a list of callables and return another call, which wraps the input callable and uses python built-in argparse library to receive all input parameters to the call from command line input. Use the python type hints to figure out the type of the input parameters, and use the callable's documentation to figure out descriptions or help messages for the parameters. Throw a warning if a input parameter is not typed. If there are multiple callables passed to aap, create commands for each, with their own parameters parsed.
+>
+> Create a professional concise read me with no emojis.
+>
+> Create tests that use pytest and have a coverage of 100%.
+>
+> Create a pyproject.toml and package for pypi for distribution through pip or uv.

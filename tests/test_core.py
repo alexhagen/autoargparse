@@ -2,7 +2,7 @@
 
 import pytest
 
-from autoarg.core import autoarg
+from aap.core import autoarg
 
 
 def test_single_function_basic():

@@ -1,7 +1,7 @@
 """Tests to achieve 100% code coverage for remaining lines."""
 
 import pytest
-from autoarg import autoarg
+from aap import autoarg
 
 
 def test_numpy_style_multiline_description():

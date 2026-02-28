@@ -5,7 +5,7 @@ from typing import List, Optional
 
 import pytest
 
-from autoarg.parser import (
+from aap.parser import (
     create_argument_name,
     extract_parameter_info,
     get_argparse_type,

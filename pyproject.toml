@@ -3,16 +3,16 @@ requires = ["setuptools>=61.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "autoarg"
+name = "aap2"
 version = "0.1.0"
 description = "Automatic command-line interface generation for Python functions using type hints and docstrings"
 readme = "README.md"
 requires-python = ">=3.7"
 license = {text = "MIT"}
 authors = [
-    {name = "autoarg contributors"}
+    {name = "Alex Hagen"}
 ]
-keywords = ["cli", "argparse", "command-line", "automation", "type-hints"]
+keywords = ["cli", "argparse", "command-line", "automation", "type-hints", "aap"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
@@ -30,10 +30,10 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/yourusername/autoarg"
-Documentation = "https://github.com/yourusername/autoarg#readme"
-Repository = "https://github.com/yourusername/autoarg"
-Issues = "https://github.com/yourusername/autoarg/issues"
+Homepage = "https://github.com/alexhagen/aap"
+Documentation = "https://github.com/alexhagen/aap#readme"
+Repository = "https://github.com/alexhagen/aap"
+Issues = "https://github.com/alexhagen/aap/issues"
 
 [project.optional-dependencies]
 dev = [
@@ -43,7 +43,7 @@ dev = [
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["autoarg*"]
+include = ["aap*"]
 exclude = ["tests*"]
 
 [tool.pytest.ini_options]
@@ -58,7 +58,7 @@ addopts = [
 ]
 
 [tool.coverage.run]
-source = ["autoarg"]
+source = ["aap"]
 branch = true
 
 [tool.coverage.report]

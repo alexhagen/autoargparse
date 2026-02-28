@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Example usage of the autoarg package."""
+"""Example usage of the aap package."""
 
 from typing import List, Optional
-from autoarg import autoarg
+from aap import autoarg
 
 
 def greet(name: str, age: int, greeting: str = "Hello"):
