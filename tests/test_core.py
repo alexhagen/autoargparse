@@ -110,7 +110,7 @@ def test_single_function_with_float():
 
 
 def test_multiple_functions():
-    """Test wrapping multiple functions as subcommands."""
+    """Test wrapping multiple functions as subcommands (now requires set)."""
     def add(a: int, b: int):
         """Add two numbers.
         
@@ -129,7 +129,8 @@ def test_multiple_functions():
         """
         return a * b
     
-    wrapped = autoarg([add, multiply])
+    # Use set for commands
+    wrapped = autoarg({add, multiply})
     
     # Test add command
     result1 = wrapped(['add', '--a', '5', '--b', '3'])
@@ -141,7 +142,7 @@ def test_multiple_functions():
 
 
 def test_multiple_functions_different_params():
-    """Test multiple functions with different parameter sets."""
+    """Test multiple functions with different parameter sets (now requires set)."""
     def greet(name: str):
         """Greet someone.
         
@@ -164,7 +165,8 @@ def test_multiple_functions_different_params():
             return x * y
         return 0
     
-    wrapped = autoarg([greet, calculate])
+    # Use set for commands
+    wrapped = autoarg({greet, calculate})
     
     # Test greet
     result1 = wrapped(['greet', '--name', 'Alice'])

@@ -73,7 +73,8 @@ def test_complete_workflow_multi_command():
             return f"Listing resources matching {filter_name}"
         return "Listing all resources"
     
-    cli = autoarg([create, delete, list_resources])
+    # Use set for commands
+    cli = autoarg({create, delete, list_resources})
     
     # Test create
     result1 = cli(['create', '--name', 'myresource'])

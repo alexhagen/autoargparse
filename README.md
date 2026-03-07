@@ -1,7 +1,7 @@
 # aap
 
 [![PyPI version](https://img.shields.io/pypi/v/aap2.svg)](https://pypi.org/project/aap2/)
-[![Coverage](https://img.shields.io/badge/coverage-96.64%25-brightgreen.svg)](https://github.com/alexhagen/aap)
+[![Coverage](https://img.shields.io/badge/coverage-97.10%25-brightgreen.svg)](https://github.com/alexhagen/aap)
 
 Automatic command-line interface generation for Python functions using type hints and docstrings.
 
@@ -16,7 +16,9 @@ Automatic command-line interface generation for Python functions using type hint
 - Help text extraction from docstrings (Google, NumPy, and reStructuredText styles)
 - Support for default values and optional parameters
 - Boolean flags with automatic handling
-- Multi-command support for creating complex CLIs
+- **Sequence mode** (list): Execute multiple functions in order with merged parameters
+- **Command mode** (set): Create subcommands for different operations
+- Automatic conflict resolution for parameter names in sequences
 - Warning system for missing type annotations
 
 ## Installation
@@ -64,7 +66,79 @@ python script.py --name Bob --age 25 --greeting Hi
 # Output: Hi Bob, you are 25 years old
 ```
 
-### Multi-Command CLI
+### Sequence of Functions (List)
+
+Execute multiple functions in order with a single flat CLI. All parameters are merged, and conflicting names are automatically prefixed with the function name.
+
+```python
+from aap import autoarg
+
+def fetch_data(url: str, timeout: int = 30):
+    """Fetch data from URL.
+    
+    Args:
+        url: URL to fetch from
+        timeout: Request timeout in seconds
+    """
+    return f"Fetched from {url}"
+
+def process_data(format: str = "json"):
+    """Process the fetched data.
+    
+    Args:
+        format: Output format
+    """
+    return f"Processed as {format}"
+
+if __name__ == "__main__":
+    # Default: returns last result (unix-style)
+    cli = autoarg([fetch_data, process_data])
+    result = cli()
+    print(result)
+    
+    # Or get all results as a list
+    cli = autoarg([fetch_data, process_data], return_type="list")
+    results = cli()
+    print(results)  # [result1, result2]
+    
+    # Or get results as a dict
+    cli = autoarg([fetch_data, process_data], return_type="dict")
+    results = cli()
+    print(results)  # {"fetch_data": result1, "process_data": result2}
+```
+
+Run it:
+
+```bash
+python script.py --url https://api.example.com --timeout 60 --format xml
+# Executes both functions in order
+```
+
+#### Handling Parameter Conflicts
+
+When multiple functions share parameter names, they are automatically prefixed:
+
+```python
+def step1(name: str, count: int):
+    """First step."""
+    return f"Step1: {name} x {count}"
+
+def step2(name: str, value: float):
+    """Second step."""
+    return f"Step2: {name} = {value}"
+
+cli = autoarg([step1, step2])
+```
+
+Run it:
+
+```bash
+python script.py --step1-name Alice --count 5 --step2-name Bob --value 3.14
+```
+
+### Command Mode (Set)
+
+Create subcommands for different operations (like git, docker, etc.):
 
 ```python
 from aap import autoarg
@@ -88,7 +162,8 @@ def multiply(a: int, b: int):
     return a * b
 
 if __name__ == "__main__":
-    cli = autoarg([add, multiply])
+    # Use a set for commands
+    cli = autoarg({add, multiply})
     result = cli()
     print(result)
 ```
